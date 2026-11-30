@@ -2,6 +2,15 @@
 
 Running log for [weirdnet-semcache](https://github.com/WeirdBrains/weirdnet-semcache), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-11-29: release with the Rust weirdnet-release (helpers 0.5.0)
+
+- What changed: Releases now go through the Rust `weirdnet-release` from weirdnet-project-helpers 0.5.0. The crate source is vendored in `scripts/weirdnet-release/` with `weirdnet-vendor` and run with `scripts/weirdnet-release/run`. The Python `scripts/weirdnet_release.py` is gone, and `release.toml` pins `helpers = "0.5.0"`. Docs, comments and any CI now name the new command.
+- Commits: this change (see `git log`).
+- Checks: Before and after, run offline on the branch (no hooks, no crates.io): `validate` was identical (exit 0) and `--dry-run` was identical (exit 0) against the old Python script. `weirdnet-vendor --check` passes. `cargo metadata` shows the same workspace members, and Cargo.lock is untouched.
+- Not tested: CI on GitHub (not pushed yet), a real release.
+- Left: nothing for the release tool.
+- Next: push when Michael approves.
+
 ## 2026-11-27: released 0.2.3
 
 What changed: released with `scripts/weirdnet_release.py --patch` (additive; `cargo semver-checks` against 0.2.2 found no semver update required, default and all features). Release commit [`0da67b9`](https://github.com/WeirdBrains/weirdnet-semcache/commit/0da67b93bba96536c809a5252a560003581eeae3), tag [`v0.2.3`](https://github.com/WeirdBrains/weirdnet-semcache/releases/tag/v0.2.3), on [crates.io](https://crates.io/crates/weirdnet-semcache/0.2.3) (features `default` and `pool`) and [docs.rs](https://docs.rs/weirdnet-semcache/0.2.3). The [site](https://net.weirdbrains.com/crates/semcache) shows 0.2.3 with a pool-mode guide section.
